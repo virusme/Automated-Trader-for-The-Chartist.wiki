@@ -244,7 +244,7 @@ The architecture of this software is presented in the figure below:
 
 
 ### Close open positions
-* Go to **Account** --> **Portfolio** tab
+* Go to **Account** :arrow_right: **Portfolio** tab
 * Right-click on the open position that you intend to close
 * Click **Close Position**
 
@@ -272,7 +272,7 @@ The architecture of this software is presented in the figure below:
 
 
 #### Changing extended ticker attributes
-* Go to **Orders** --> **Place/Modify Order**
+* Go to **Orders** :arrow_right: **Place/Modify Order**
 * Click **Ext. Ticker Attr.**
 * Make changes and click **Apply**
 
@@ -281,7 +281,7 @@ The architecture of this software is presented in the figure below:
 <br>
 
 #### Changing extended order attributes
-* Go to **Orders** --> **Place/Modify Order**
+* Go to **Orders** :arrow_right: **Place/Modify Order**
 * Click **Ext. Order Attr.**
 * Make changes and click **Apply**
 
@@ -302,7 +302,7 @@ The architecture of this software is presented in the figure below:
 
 
 ### Cancel orders
-* Go to **Orders** --> **Open Orders** tab
+* Go to **Orders** :arrow_right: **Open Orders** tab
 * Right click on the order that you wish to cancel and select **Cancel Order**
 
 ![placeorder_cancel](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_placed_order_cancel.png)
@@ -350,6 +350,7 @@ The login and password provided here will be used to login to **The Chartist**'s
 
 ### The Chartist: Trade Settings
 The data provided in this setting will be used by auto-trader for determining your choice of [US Power Setups](https://www.thechartist.com.au/Benefits/short-term-share-trading.html), security type, exchange, position size, etc.
+These settings need to be set once. The settings are saved locally for future use. 
 
 #### The Chartist: Select US Power Setup Strategy
 
@@ -415,7 +416,7 @@ The data provided here will be used for generating and saving reports, as well a
 >**Note**:
 >* To send an email, one needs an email address where the email originates (from-email) and a destination email (to-email)
 >* **From-Email** and **To-Email** could be the same email address
-
+>* Every time **Apply** is clicked, the settings are saved for future use
 
 :arrow_double_up: [Back to Top](#table-of-contents)
 
@@ -436,8 +437,14 @@ WARNING: DO NOT FORCIBLY CLOSE INTERNET EXPLORER WHILE THE PROCESS IS RUNNING.
 * Click **Process**
 * And that's it!
 
+Figure below presents the auto-trade in action:
+
 <br>
-![tc_process](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_at_process.png)
+![tc_inaction](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_tc_inaction.png)
+
+
+<br>
+![tc_process](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_tc_process.png)
 
 >**Note**:
 >* The figure above shows the detailed process log
@@ -453,14 +460,14 @@ WARNING: DO NOT FORCIBLY CLOSE INTERNET EXPLORER WHILE THE PROCESS IS RUNNING.
 Details of order management, daily orders and daily log (number of orders, file downloaded, etc.) will displayed here at the end of  [One-Click Process](#the-chartist-one-click-process)
 
 To View details of order management and daily orders:
-* Go to **The Chartist** --> **Orders**
+* Go to **The Chartist** :arrow_right: **Orders**
 
-![tc_orders](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_at_orders.png)
+![tc_orders](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_tc_orders.png)
 
 To View details of daily logs:
-* Go to **The Chartist** --> **Log Diary**
+* Go to **The Chartist** :arrow_right: **Log Diary**
 
-![tc_logdiary](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_at_logdiary.png)
+![tc_logdiary](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_tc_logdiary.png)
 
 
 :arrow_double_up: [Back to Top](#table-of-contents)
@@ -471,15 +478,14 @@ To View details of daily logs:
 
 ###The Chartist: Report Format
 
-![tc_report](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/2_report.png)
+![tc_report](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_tc_report.png)
 
 The report that will generated and emailed would consist of:
 
 * *Summary*: Summary of your account and placed orders
 * *Process Log*: Process log of auto-trade
 * *Log Diary*: Daily log of number of buy, sell, open positions and comments
-* *Orders*:  Buy, sell that have been placed via auto-trade and open orders 
-* *The Portfolio Trader*: The Portfolio Trader's orders for the day
+* *The Chartist Orders*: The Chartist orders for the day
 * *Portfolio*: A snapshot of your portfolio at the time of processing
 * *API Error Logs*: Error log from the IB server
 
