@@ -338,7 +338,7 @@ This provides a user-interface to alter settings for trading using **The Chartis
 
 
 ### The Chartist: The Chartist Login Details
-The login and password provided here will be used to login to **The Chartist**'s website.
+The login and password provided here will be used to login to https://www.thechartist.com.au website.
 
 * Go to **The Chartist** :arrow_right: **Settings**  tab
 * Click **The Chartist Login Details**
@@ -518,7 +518,7 @@ Contact info@theportfoliotrader.com for assistance or if you have any queries
 License
 ----------
 <p align="justify">
-All the computer programs and software are supplied with the explicit understanding that they are to be used for personal purposes only. It is expressly prohibited to use the software by any organisation, firm, Limited Liability Company or Private Limited company.
+All the computer programs and software are supplied with the explicit understanding that they are to be used only for purposes that the computer programs and software were built for, as stated by the provider. It is expressly prohibited to misuse the software by any individual, organisation, firm, limited liability company or private limited company.
 </p>
 By downloading or using the programs, you acknowledge acceptance of the following DISCLAIMER OF WARRANTY:
 
