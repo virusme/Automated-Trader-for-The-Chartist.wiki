@@ -12,8 +12,8 @@ Automated Trader for The Chartist
 
 **Requirements**:
 
-* Windows operating systems ( XP or higher), LINUX and OS X/Mac OS via [Mono](http://www.mono-project.com/)
-* .NET Environment (usually Win7 onwards the operating systems comes pre-loaded with .NET environment, [Mono](http://www.mono-project.com/) on Linux and MacOS)
+* Windows operating systems ( XP or higher)
+* .NET Environment (usually Win7 onwards the operating systems comes pre-loaded with .NET environment)
 * Internet Explorer (version 9 or higher)
 * stable Internet connection (minimum speed 500kbps)
 * Account with [Interactive Brokers](http://www.interactivebrokers.com) for trading
@@ -27,9 +27,10 @@ Visit [Automated Trader for The Chartist](http://www.theportfoliotrader.com/down
 > * Please use a valid email address while registering to download the software.
 > * License key will be generated and emailed to your email address. You will have to input this license key when prompted during the first run.
 > * The software is made available with single-computer license i.e. locked to one computer.
-> * In case you want to run this software on multiple computers increase the number of license's required during the registration process or contact info@theportfoliotrader.com for assistance.
-> * _This application should run fine on LINUX and OS X/Mac OS via [Mono](http://www.mono-project.com/). However, I have not tested this thoroughly. Contact info@theportfoliotrader.com if you want me to perform a thorough testing on LINUX or OS X/Mac OS_
+> * In case you want to run this software on multiple computers then increase the number of license's required during the registration process or contact info@theportfoliotrader.com for assistance.
 > * Dependency on Internet Explorer is temporary, I have included it so that the user can visualise the website login and file access actions
+> * _This application should run fine on LINUX and OS X/Mac OS via [Mono](http://www.mono-project.com/). Due to the dependency of this version on Internet Explorer it might a difficult ask. However, I have not tested this thoroughly. Contact info@theportfoliotrader.com if you want me to perform a thorough testing on LINUX or OS X/Mac OS. Next version of this software will not Internet Explorer dependency._
+
 <br>
 <br>
 
