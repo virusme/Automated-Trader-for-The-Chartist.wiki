@@ -9,6 +9,10 @@ Automated Trader for The Chartist
 * Host of simplified features for trading with [Interactive Brokers](http://www.interactiverbrokers.com) via IB Gateway API connectivity
 * One click process for downloading, processing, placing and reporting of **The Chartist**'s [US Power Setups](https://www.thechartist.com.au/Benefits/short-term-share-trading.html) (activation license key required)
 * Set and forget hands-free feature for performing the one-click process automatically everyday at a designated time [*disabled feature*]
+* Active monitoring of placed orders [*coming soon*]
+
+*Warning: In this version of the software, the orders are not actively monitored. If you are using MARGIN greater than 1.0 please be aware that US HFT orders are not actively monitored. The next version of this software will be shipped with active monitoring feature*
+
 
 **Requirements**:
 
@@ -20,7 +24,6 @@ Automated Trader for The Chartist
 * [Interactive Brokers Trader Workstation or Gateway](https://www.interactivebrokers.com/en/index.php?f=14099#tws-software)
 * Subscription to **The Chartist**'s [US Power Setups](https://www.thechartist.com.au/Benefits/short-term-share-trading.html) (_required only if you wish to use **The Chartist** auto-trade feature_)
 
-_**Warning: In this version of the software, the orders are not actively monitored. If you are using MARGIN greater than 1.0 please be aware that US HFT orders are not actively monitored. The next version of this software will be shipped with active monitoring feature**_
 
 **Download**:
 Visit [Automated Trader for The Chartist](http://www.theportfoliotrader.com/downloads/automated-trader-for-the-chartist/) to download this software.
