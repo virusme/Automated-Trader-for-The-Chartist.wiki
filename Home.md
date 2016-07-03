@@ -7,11 +7,14 @@ Automated Trader for The Chartist
 **The software comes with**:
 
 * Host of simplified features for trading with [Interactive Brokers](http://www.interactiverbrokers.com) via IB Gateway API connectivity
+* Facility to handle multiple trading accounts
+* Always in-sync with Interactive Brokers servers
+* Ease of use
 * One click process for downloading, processing, placing and reporting of **The Chartist**'s [US Power Setups](https://www.thechartist.com.au/Benefits/short-term-share-trading.html) (activation license key required)
+* Active monitoring of placed orders (useful if you are using Margin account)
+* Order Shuffling (useful if you are using Non-Margin account)
+* Facility to place delayed orders [*coming soon*]
 * Set and forget hands-free feature for performing the one-click process automatically everyday at a designated time [*disabled feature*]
-* Active monitoring of placed orders [*coming soon*]
-
-*Warning: In this version of the software, the orders are not actively monitored. If you are using MARGIN greater than 1.0 please be aware that US HFT orders are not actively monitored. The next version of this software will be shipped with active monitoring feature.*
 
 
 **Requirements**:
@@ -24,14 +27,15 @@ Automated Trader for The Chartist
 * [Interactive Brokers Trader Workstation or Gateway](https://www.interactivebrokers.com/en/index.php?f=14099#tws-software)
 * Subscription to **The Chartist**'s [US Power Setups](https://www.thechartist.com.au/Benefits/short-term-share-trading.html) (_required only if you wish to use **The Chartist** auto-trade feature_)
 
-
 **Download**:
 Visit [Automated Trader for The Chartist](http://www.theportfoliotrader.com/downloads/automated-trader-for-the-chartist/) to download this software.
 
 > **Note**:
 > * Please use a valid email address while registering to download the software.
 > * License key will be generated and emailed to your email address. You will have to input this license key when prompted during the first run.
-> * The software is made available with single-computer license i.e. locked to one computer.
+> * **Active Monitoring**: Current implementation only Cancels remaining BUY orders if the condition is satisfied. Users should be aware that it currently does not SELL excess filled orders.
+> * **Use first on your Paper Trading account**: We advise users to first use this software on their demo or paper trading account and transition to actual trading account only after they are convinced that the software is doing what they expect the software to do.
+> * **Be aware that Active Monitoring might interfere with orders other than The Chartist's orders if those other orders were placed via this software**
 > * In case you want to run this software on multiple computers then increase the number of license's required during the registration process or contact info@theportfoliotrader.com for assistance.
 > * Dependency on Internet Explorer is temporary, I have included it so that the user can visualise the website login and file access actions.
 > * _This application should run fine on LINUX and OS X/Mac OS via [Mono](http://www.mono-project.com/). Due to the dependency of this version on Internet Explorer it might be a difficult ask. I have not tested this thoroughly. Contact info@theportfoliotrader.com if you want me to perform a thorough testing on LINUX or OS X/Mac OS. Next version of this software will not have Internet Explorer dependency._
@@ -50,25 +54,27 @@ Table of Contents
   - [Architecture](#architecture)
   - [Features](#features)
     - [Interactive Brokers (IB) connectivity](#interactive-brokers-ib-connectivity)
-    - [The Chartist](#the-chartist)
+    - [Auto Trade](#auto-trade)
   - [How To](#how-to)
-    - [Set Up](#set-up)
+	- [Have you previously activated your license key?](#have-you-previously-activated-your-license-key?)
+	- [Fresh Activation](#fresh-activation)
       - [Install](#install)
       - [First Run](#first-run)
+	- [Software Update](#software-update)
     - [Connect to IB gateway](#connect-to-ib-gateway)
     - [Subscribe to account information](#subscribe-to-account-information)
     - [Close open positions](#close-open-positions)
     - [Place or modify orders](#place-or-modify-orders)
-      - [Changing extended ticker attributes](#changing-extended-ticker-attributes)
-      - [Changing extended order attributes](#changing-extended-order-attributes)
-    - [Cancel orders](#cancel-orders)
-    - [Check executions](#check-executions)
-    - [The Chartist: Set Trade Settings](#the-chartist-set-trade-settings)
-    - [The Chartist: Set TPT Web Settings](#the-chartist-set-tpt-web-settings)
-    - [The Chartist: Set Report Settings](#the-chartist-set-report-settings)
-    - [The Chartist: One-Click Process](#the-chartist-one-click-process)
-    - [The Chartist: Orders & Log Diary](#the-chartist-orders--log-diary)
-    - [The Chartist: Report Format](#the-chartist-report-format)
+    - [Modify / Cancel orders](#modify-cancel-orders)
+	- [Auto Trade: Select Strategy](#auto-trade-select-strategy)
+    - [Auto Trade: Web Settings](#auto-trade-set-web-settings)
+	- [Auto Trade: Trade Settings](#auto-trade-trade-settings)
+	  - [Auto Trade: Set Trade Settings](#auto-trade-set-trade-settings)
+    - [Auto Trade: Set Report Settings](#auto-trade-set-report-settings)
+	- [Auto Trade: Advanced](#auto-trade-advanced)
+    - [Auto Trade: One-Click Process](#auto-trade-one-click-process)
+    - [Auto Trade: Orders & Log Diary](#auto-trade-orders--log-diary)
+    - [Auto Trade: Report Format](#auto-trade-report-format)
   - [Support](#support)
   - [License](#license)
   - [Risk Disclosure Statement](#risk-disclosure-statement)
@@ -103,7 +109,7 @@ This provides a simplified user-interface and connectivity to Interactive Broker
  
 * **Connection**
     * Connection status indicator
-    * Connect to IB Gateway by setting IP address, log level, port number and client id including Connect and Disconnect buttons
+    * Connect to IB Gateway by setting IP address, log level, port number and client id including a toggle Connect/Disconnect button
     * Log: Server logs, Error logs, Clear error log button
 
  ![Connection](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/tab_connection.png)
@@ -111,38 +117,33 @@ This provides a simplified user-interface and connectivity to Interactive Broker
 <br>
     
 * **Account** 
+    * Select Account from drop-down menu
+	* Subscribe/Unsubscribe toggle button and Clear Account Info buttons
     * Account number indicator
     * Last sync time indicator
-    * Subscribe, Unsubscribe and Clear Account Summary buttons
-    * Summary and Portfolio tabs
-    * Close Position by right-click on Portfolio
+    * Summary, Portfolio and Open Positions tabs
+    * Close Position by right-click in Portfolio and Open Positions tab
 
     ![Account](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/tab_account.png)
 
 <br>
 
-* **Order**
-    * Ticker description and Order description (including extra Ticker attributes and Order attributes)
-    * What-If, Place Orders, GLOBAL CANCEL, Clear Orders buttons
+* **Orders**
+    * New Order, Global Cancel, Refresh Live Orders and Trade Log buttons
+	* Safety check for Global Cancel
+	* New Order pop-up window with Basic Order, Extended Attributes, Volatility, Scale and IB Algo settings options including facility to Check Margin
     * Next Order-ID in-sync with IB Gateway
-    * Open Orders and Order Status tab
-    * Cancel Order by right-click on Open Orders
+    * Live Orders and Trade Log tab
+    * Modify or Cancel Order by right-click in Live Orders
 
     ![Orders](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/tab_orders.png)
-
-<br>
-
-* **Executions**
-    * Executions request settings
-    * Request Executions and Clear Executions button
-    * Reports tab
-
-    ![Executions](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/tab_executions.png)
+	
+	![New Order](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/tab_orders_neworder.png)
 
 <br>
     
 * **Settings**
-   * All settings i.e. connection, ticker and order settings saved in an XML file (ibSet.xml)
+   * All settings i.e. connection, contract and order settings saved in an XML file (ibSet.xml)
    * Every time the application loads, it will retrieve settings from the settings XML file
 
 <br>
@@ -157,38 +158,50 @@ This provides a simplified user-interface and connectivity to Interactive Broker
 <br>
 <br>
 
-###The Chartist
-This provides a user-interface to alter settings for trading using [**The Chartist**](https://www.thechartist.com.au)'s [**US Power Setups**](https://www.thechartist.com.au/Benefits/short-term-share-trading.html) and to perform one-click trading. All settings are stored locally on your computer, using strong encryption where required. Every time the application is loaded, these settings are retrieved for your convenience.
+### Auto Trade
+This provides an user-interface to alter settings for trading using [**The Chartist**](https://www.thechartist.com.au)'s [**US Power Setups**](https://www.thechartist.com.au/Benefits/short-term-share-trading.html) and to perform one-click trading. All settings are stored locally on your computer, using strong encryption where required. Every time the application is loaded, these settings are retrieved for your convenience.
 
-* **Trade Settings**
+
+* Select your trading strategy from a drop-down menu [The Chartist]
+<br>
+
+* **Web Settings** [The Chartist]
+    * Your login details for **The Chartist**'s [US Power Setups](https://www.thechartist.com.au/Benefits/short-term-share-trading.html)
+<br>
+	
+* **Trade Settings** [The Chartist]
    * Set paths for downloaded files
    * Manage your trade details such as exchange, position size, margin, etc.
-
-<br>
-   
-* **The Chartist Login**
-    * Your login details for **The Chartist**'s [US Power Setups](https://www.thechartist.com.au/Benefits/short-term-share-trading.html)
-
 <br>
 
-* **Report Settings**
+* **Report Settings** [Optional Settings]
     * Set your **To** and **From** email and its mail settings for report delivery
+<br>
+
+* **Advanced** [Optional Settings]
+    * Set maximum positions for Active Monitoring, etc
+<br>
 
 <br>
-    
-* **Process**
-    * One-Click processing for downloading, order management, placing orders and report generation
+* **Active Monitoring** [Optional Settings]
+    * Displays number of status of Active Monitoring and state of **Action**, number of **Max. Positions** and **Filled** positions
+	* Automated Trader must stay connected to IB Gateway/TWS as long as the market is open for **Active Monitoring** to work
+	
+<br>
 
+* **One-Click Process**
+    * One-Click processing for downloading, order management, placing orders and report generation
 <br>
 
 * **Orders, Log Diary and Log**
 	* List of day's orders and log diary of orders
 	* Process log to keep you up-to-date on the current process pipeline
  
-  ![Auto Trade](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/tab_tc.png)
+ 
+  ![Auto Trade](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/tab_autotrade.png)
 
 <br>
-* **Safety Checks**
+* **Safety Checks & Intelligent Features**
 	* [The Chartist](https://www.thechartist.com.au)'s trades are never processed more than once
 	* Account capital is always retrieved based on the currency settings
 	* Check for duplicate orders
@@ -199,7 +212,20 @@ This provides a user-interface to alter settings for trading using [**The Charti
 	* Your portfolio OPEN positions are matched with [The Chartist](https://www.thechartist.com.au)'s OPEN positions:
 		* if your portfolio has an OPEN position that [The Chartist](https://www.thechartist.com.au) does not have, then a SELL order is generated to close that position
 		* if your portfolio **does not** have an OPEN position that [The Chartist](https://www.thechartist.com.au) has, then **BUY ORDER IS NOT GENERATED**
+	* All BUY orders are **Shuffled**. Therefore, if you hold a non-margin trading account your first few BUY orders will have a good mix of BUY orders from the entire list of The Chartist's BUY orders. [Read Note below]
+	* **Active Monitoring**:
+		* Useful for Margin account holders
+	    * Will perform **Active Monitoring** if **Max. Pos** is greater than **0**
+        * **Active Monitoring** will Cancel unfilled BUY orders if number of filled orders reach your maximum imposed limited
+        * **Yet to be implemented** _(Active Monitoring to place SELL orders if number of filled orders exceed your maximum imposed limit. The filled BUY orders that are to be replaced on the market as SELL orders are selected based on their time-stamps i.e. last filled orders are placed as SELL orders first.)_   		
   
+  
+>**Shuffled BUY Orders**:
+>* For a non-margin account holder, you will only be allowed to place orders if you have enough capital. For example, with position size of $5K, and an account capital of $100K, you will be allowed to have 20 positions. Lets say, you already have 10 open positions, in which case, you are allowed to place 10 new BUY orders and anything more than 10 BUY orders will be cancelled or rendered inactive immediately.
+>* Of course, this poses a problem if you want to trade The Chartist's US HFT because everyday there will be many BUY orders. If The Chartist's BUY orders are placed as is, then considering the example above, only the first 10 BUY orders will be accepted and the rest will be rejected. Therefore you may not be getting the best deal in terms of stock-picks for those first 10 BUY orders.
+>* However, by **Shuffling** BUY orders, the first 10 BUY orders will now be composed of a good mix of stocks from entire list of The Chartist's BUY orders, giving you, the non-margin account holder, a better chance.
+>* Shuffling is enabled only for The Chartist's US HFT strategy.
+ 
   
 :arrow_double_up: [Back to Top](#table-of-contents)
 
@@ -208,8 +234,17 @@ This provides a user-interface to alter settings for trading using [**The Charti
 
 ## How To
 
-### Set Up
+### Have you previously activated your license key?
 
+**YES - Go to [Software Update](#software-update)**
+
+**NO - Go to [Fresh Activation] (#fresh-activation)**
+
+<br>
+
+### Fresh Activation
+  Perform a fresh activation only if you have an _unactivated_ license key. You will not be able to perform a fresh activation using an activated license key
+  
 #### Install
 * You will download a **.zip** from the [download area](#download)
 * Extract the **.zip** file to your chosen location, a new folder titled **TPT Automated Trader** will be created. For example, I have extracted the **.zip** to **D:\** drive
@@ -226,7 +261,19 @@ This provides a user-interface to alter settings for trading using [**The Charti
 
 >**Note**:
 > * License keys are emailed to your email address when you downloaded the software.
-> * It is not mandatory to input the license key. However, **The Chartist** auto-trade facility will be only be activated for valid licenses. In case of invalid license key, you will have access to all other facility i.e. Interactive Brokers Gateway interface, but not **The Chartist** auto-trade facility. You will have the option of activating **The Chartist** auto-trade option using **Activate The Chartist** button on the **Connection** tab.
+> * It is not mandatory to input the license key. However, **Auto Trade** facility will be only be activated for valid licenses. In case of invalid license key, you will have access to all other facility i.e. Interactive Brokers Gateway interface, but not **Auto Trade** facility. You will have the option of activating **Auto Trade** option using **Activate Auto Trade** button on the **Connection** tab.
+
+
+<br>
+
+### Software Update
+  Perform a software update if you have previously _activated_ your license key.
+
+* You will download a **.zip** from the [download area](#download)
+* Extract the **.zip** file to your chosen location, a new folder titled **TPT Automated Trader** will be created.
+* Copy the updated version of **TradingAutomation.exe** to your already existing folder that contains the old version of TradingAutomation.exe
+
+
 
 :arrow_double_up: [Back to Top](#table-of-contents)
 
@@ -237,7 +284,7 @@ This provides a user-interface to alter settings for trading using [**The Charti
 ### Connect to IB gateway
 * Log in to your IB account via IB Gateway or Trader Workstation
 * Go to **Connection** tab
-* Click **Connect** (usually the default setting provided will work, unless IB TWS/Gateway API settings are different to default setting)
+* Click **Connect** (the default setting provided will work, unless IB TWS/Gateway API settings are different to default setting)
 
 ![connect](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/2_connect.png)
 
@@ -256,6 +303,7 @@ This provides a user-interface to alter settings for trading using [**The Charti
 
 ### Subscribe to account information
 * Go to **Account** tab
+* Select account using **Select Account** drop-down menu
 * Click **Subscribe**
 
 ![account](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/2_subscribe.png)
@@ -268,7 +316,7 @@ This provides a user-interface to alter settings for trading using [**The Charti
 
 
 ### Close open positions
-* Go to **Account** :arrow_right: **Portfolio** tab
+* Go to **Account** :arrow_right: **Portfolio** tab or **Open Positions** tab
 * Right-click on the open position that you intend to close
 * Click **Close Position**
 
@@ -282,41 +330,20 @@ This provides a user-interface to alter settings for trading using [**The Charti
 
 
 ### Place or modify orders
-* Go to **Orders** tab
-* Click **Place/Modify Order**
-* A pop dialog opens up where you can enter your order details and click **Place/Modify Order**
+* Go to **Order** tab
+* Click **New Order**
+* A **Order** pop dialog opens up where you can enter your order details and click **Send**
+    * Changes to Extended Attributes, Volatility, Scale and IB Algo settings can be performed in this pop-up dialog
 
 ![placeorder](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/2_place_orders.png)
 
-
-:arrow_double_up: [Back to Top](#table-of-contents)
-
 <br>
-<br>
-
-
-#### Changing extended ticker attributes
-* Go to **Orders** :arrow_right: **Place/Modify Order**
-* Click **Ext. Ticker Attr.**
-* Make changes if required and click **Apply**
-
-![placeorder_extticker](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/2_place_orders_extticker.png)
-
-<br>
-
-#### Changing extended order attributes
-* Go to **Orders** :arrow_right: **Place/Modify Order**
-* Click **Ext. Order Attr.**
-* Make changes if required and click **Apply**
-
-![placeorder_extorder](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/2_place_orders_extorders.png)
-
 
 >**Note**:
->* For definition and description of each of the parameters in ticker attributes or order attributes please visit [Interactive Brokers knowledge base](https://ibkb.interactivebrokers.com/)
->* Default settings work fine for day orders
+>* For definition and description of each of the parameters in Basic Order, Extended Attributes, Volatility, Scale and IB Algo settings, please visit [Interactive Brokers knowledge base](https://ibkb.interactivebrokers.com/)
+>* Default settings should work fine for day orders
 >* Every time **Apply** is clicked, the settings are saved automatically for future use. These settings are retrieved whenever the application is loaded, for your convenience.
->* **GLOBAL CANCEL** cancels all open orders in one go.
+>* **GLOBAL CANCEL** cancels all open orders in one go. However, a confirmation dialog will pop-up as a safety check.
 
 
 :arrow_double_up: [Back to Top](#table-of-contents)
@@ -325,28 +352,17 @@ This provides a user-interface to alter settings for trading using [**The Charti
 <br>
 
 
-### Cancel orders
-* Go to **Orders** :arrow_right: **Open Orders** tab
-* Right click on the order that you wish to cancel and select **Cancel Order**
+### Modify / Cancel orders
+* Go to **Order** :arrow_right: **Live Orders** tab
+* Right click on the order that you wish to modify or cancel and select either **Modify Order** or **Cancel Order**
+* **Order** dialog will pop-up with all details already populated for you to cross-check and **Send**
 
 ![placeorder_cancel](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_placed_order_cancel.png)
 
-
-:arrow_double_up: [Back to Top](#table-of-contents)
-
 <br>
-<br>
-
-
-### Check executions
-* Go to **Executions** tab
-* Click **Request Executions**
-* In case, you want to retreive the execution report of a particular order, use the form provided to fill in the details before clicking **Request Executions**
-
-![reqexe](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/2_reqexecutions.png)
 
 >**Note**:
->* Interactive Brokers provide execution report for the day (24 hours) and the **Report** table is always in-sync with IB data. Therefore, in most cases you will rarely have to **Request Executions** as they are delivered to this software as and when IB reports it.
+>* Interactive Brokers provide execution report for the day (24 hours) and the **Live Orders** and **Trade Log** table is always in-sync with IB data i.e. they are delivered to this software as and when IB reports it.
 
 
 :arrow_double_up: [Back to Top](#table-of-contents)
@@ -355,11 +371,24 @@ This provides a user-interface to alter settings for trading using [**The Charti
 <br>
 
 
-### The Chartist: The Chartist Login Details
+### Auto Trade: Select Strategy
+Your selection of  strategy in this setting will be used by the auto-trader for determining your choice of [US Power Setups](https://www.thechartist.com.au/Benefits/short-term-share-trading.html). This settings needs to be set once and is saved locally for future use. 
+
+
+* Go to **Auto Trade** :arrow_right: **Settings** tab
+* Select a strategy from the drop-down menu as shown in the figure below
+
+
+![tc_select](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_tc_select.png)
+
+<br>
+
+
+### Auto Trade: Web Settings
 The login and password provided here will be used to login to https://www.thechartist.com.au website.
 
-* Go to **The Chartist** :arrow_right: **Settings**  tab
-* Click **The Chartist Login Details**
+* Go to **Auto Trade** :arrow_right: **Settings**  tab
+* Click **Web Settings**
 * You should enter your login and password that you use to access **The Chartist**'s [US Power Setups](https://www.thechartist.com.au/Benefits/short-term-share-trading.html)
 * This data is stored locally on your computer using strong encryption for future use
 
@@ -369,45 +398,37 @@ The login and password provided here will be used to login to https://www.thecha
 :arrow_double_up: [Back to Top](#table-of-contents)
 
 <br>
-<br>
 
 
-### The Chartist: Trade Settings
-The data provided in this setting will be used by auto-trader for determining your choice of [US Power Setups](https://www.thechartist.com.au/Benefits/short-term-share-trading.html), security type, exchange, position size, etc.
-These settings need to be set once. The settings are saved locally for future use. 
-
-#### The Chartist: Select US Power Setup Strategy
-
-* Go to **The Chartist** :arrow_right: **Settings** tab
-* Select a strategy from the drop-down menu as shown in the figure below
+### Auto Trade: Trade Settings 
+The data provided in this setting will be used by auto-trader for determining your choice of security type, exchange, position size, etc.
+These settings need to be set once and are saved locally for future use. 
 
 <br>
 
-![tc_select](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_tc_select.png)
+#### Auto Trade: Set Trade Settings
 
-<br>
-
-#### The Chartist: Set Trade Settings
-
-* Go to **The Chartist** :arrow_right: **Settings** tab
-* Click **Settings**
+* Go to **Auto Trade** :arrow_right: **Settings** tab
+* Click **Trade Settings**
 * Make changes as required and click **Apply**
 *  Default settings work well
 *  Definition of terms:
   * **File Path**: Location or a directory where you want the downloaded files to be saved. If left empty, the default is the folder the application is running in.
-  * **Markey**:  NASDAQ( default). The exchange this auto-trade will be working on
-  * **Currency**: USD (default). The currency this auto-trade will be utilising
-  * **Sec. Type**: STK (default). The security type this auto-trade will be trading
   * **Leverage**: 1.0 (default). The leverage/margin you wish to use.
   * **Allocation**: 100% (default). The percentage of capital you wish to auto-trade with. For example, if you have USD 100K, and set **Allocation** as 60%, then only USD 60K will be used for auto-trade
   * **Position Size**: 6.5% (default). The percentage of allocated capital per position
   * **Max. Amount**: 2000000 (default). Any high number you wish, this is used to make sure no *crazy* orders are placed on the market
+  * **The Chartist Sheet**: Do not change these settings, these are supposed to be constants for each strategy
+     * **Market**:  NASDAQ( default). The exchange this auto-trade will be working on
+     * **Currency**: USD (default). The currency this auto-trade will be utilising
+     * **Sec. Type**: STK (default). The security type this auto-trade will be trading
+  
 
 ![tc_trade](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_tc_tcset.png)
 
 >**Note**:
 >* Do not change settings under **The Chartist Sheet**, automated trader will not work if you change this setting
->* Standard ticker and order attributes for trading [US Power Setups]() (both Original and HFT) is stored locally on your computer. They can be viewed by opening either _utilities/sys.xml_ or _utilities/hft.xml_ using a word-processor
+>* Standard Contract and Order attributes for trading [US Power Setups]() (both Original and HFT) is stored locally on your computer. They can be viewed by opening either _utilities/sys.xml_ or _utilities/hft.xml_ using a word-processor
 >* Every time **Apply** is clicked, the settings are saved for future use
 
 
@@ -418,10 +439,10 @@ These settings need to be set once. The settings are saved locally for future us
 
 
 
-### The Chartist: Set Report Settings
+### Auto Trade: Set Report Settings
 The data provided here will be used for generating and saving reports, as well as emailing the report to your chosen email address.
 
-* Go to **The Chartist** :arrow_right: **Settings** tab
+* Go to **Auto Trade** :arrow_right: **Settings** tab
 * Click **Report Settings**
 * Make changes as required and click **Apply**
 * Definition of terms:
@@ -446,10 +467,36 @@ The data provided here will be used for generating and saving reports, as well a
 
 
 <br>
+
+### Auto Trade: Advanced
+These settings will be used for **Active Monitoring**. You can set the maximum number of positions that you want filled and **Active Monitoring** will ensure that no more than maximum positions are filled. 
+
+* Go to **Auto Trade** :arrow_right: **Settings** tab* 
+* Click **Advanced**
+* Set **Max. Positions** and click **Apply**
+
+<p align="center">
+IMPORTANT: Automated Trader must stay connected to IB Gateway/TWS as long as the market is open for <b>Active Monitoring</b> to work.
+</p>
+
+
+![tc_report](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_tc_advanced.png)
+
+
+>**Note**:
+>* When the application is first connected and subscribed to account information via IB Gateway, **Active Monitoring** will perform its monitoring and the status of **Action** will be changed to **Taken**.  
+>* **Active Monitoring** is always ENABLED. To DISABLE **Active Monitoring** set **Max. Positions** to **-1**
+>* Set **Max. Positions** to **0** if you do not want software to perform active monitoring
+
+
+:arrow_double_up: [Back to Top](#table-of-contents)
+
+
 <br>
+<br>
+ 
 
-
-### The Chartist:  One-Click Process
+### Auto Trade:  One-Click Process
 This will download your chosen [**US Power Setup**](https://www.thechartist.com.au/Benefits/short-term-share-trading.html), check account information, process orders, manage orders, generate new orders to be placed, place orders to IB server, prepare a detailed report of this processing and email the report.
 During the execution of this process, Internet Explorer will open automatically to help you visualise the logging in to The Chartist and accessing [**US Power Setups**](https://www.thechartist.com.au/Benefits/short-term-share-trading.html) actions. Internet Explorer will close by itself once the process is completed.
 
@@ -457,8 +504,8 @@ During the execution of this process, Internet Explorer will open automatically 
 WARNING: DO NOT FORCIBLY CLOSE INTERNET EXPLORER WHILE THE PROCESS IS RUNNING.
 </p>
  
-* Go to**The Chartist** :arrow_right: **Settings** tab
-* Click **Process**
+* Go to **Auto Trade** :arrow_right: **Settings** tab
+* Click **One-Click Process**
 * And that's it!
 
 Figure below presents the auto-trade in action:
@@ -480,17 +527,17 @@ Figure below presents the auto-trade in action:
 <br>
 
 
-###The Chartist: Orders & Log Diary
+### Auto Trade: Orders & Log Diary
 Details of order management, daily orders and daily log (number of orders, file downloaded, etc.) will displayed here at the end of  [One-Click Process](#the-chartist-one-click-process)
 
 To View details of order management and daily orders:
-* Go to **The Chartist** :arrow_right: **Orders**
+* Go to **Auto Trade** :arrow_right: **Orders**
 
 ![tc_orders](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_tc_orders.png)
 
 To View details of daily logs:
-* Go to **The Chartist** :arrow_right: **Log Diary**
-
+* Go to **Auto Trade** :arrow_right: **Log Diary**
+* **Log Diary** has a column for **Equity** to help you keep track of performance
 ![tc_logdiary](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_tc_logdiary.png)
 
 
@@ -500,7 +547,7 @@ To View details of daily logs:
 <br>
 
 
-###The Chartist: Report Format
+### Auto Trade: Report Format
 
 ![tc_report](https://github.com/virusme/Automated-Trader-for-The-Chartist/blob/master/screenshots/_tc_report.png)
 
@@ -509,7 +556,7 @@ The report that will generated and emailed would consist of:
 * *Summary*: Summary of your account and placed orders
 * *Process Log*: Process log of auto-trade
 * *Log Diary*: Daily log of number of buy, sell, open positions and comments
-* *The Chartist Orders*: The Chartist orders for the day
+* *Orders*: The Chartist orders for the day
 * *Portfolio*: A snapshot of your portfolio at the time of processing
 * *API Error Logs*: Error log from the IB server
 
