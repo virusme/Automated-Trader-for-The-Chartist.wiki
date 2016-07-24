@@ -269,7 +269,7 @@ This provides an user-interface to alter settings for trading using [**The Chart
 ### Software Update
   Perform a software update if you have previously _activated_ your license key. 
   
-  Updating the software is very simple procedure, you will have to replace your old version of **TradingAutomation.exe** with the newly downloaded version of **TradingAutomation.exe**. If you are unsure how to do this, then follow the steps given below:
+  Updating the software is a very simple procedure, you will have to replace your old version of **TradingAutomation.exe** with the newly downloaded version of **TradingAutomation.exe**. If you are unsure how to do this, then follow the steps given below:
 * Go to the folder on your computer where **TradingAutomation.exe** file is located. For example: C:\my_software\TPT Automated Trader 
 * Delete **TradingAutomation.exe** file.
 * Do not delete anything else, its necessary to retain folders **utilities**, etc
